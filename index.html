@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connor Klebrowski - Portfolio</title>
+    <style>
+        /* --- 1. GENERAL STYLES --- */
+        :root {
+            --primary: #4f46e5; /* Indigo */
+            --secondary: #ec4899; /* Pink for Personal */
+            --bg: #f8fafc;
+            --text: #334155;
+            --card-bg: #ffffff;
+            --nav-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            color: var(--text);
+            background-color: var(--bg);
+            padding-bottom: 80px;
+        }
+
+        h1, h2, h3 { margin-top: 0; }
+        p { color: #64748b; }
+
+        /* --- 2. NAVIGATION --- */
+        nav {
+            background: var(--nav-bg);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-left: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 5px 10px;
+        }
+
+        .nav-links button:hover { color: white; }
+        
+        .nav-links button.active-link {
+            color: white;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        /* --- 3. LAYOUT LOGIC --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-section {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page-section.active {
+            display: block; /* Shown when active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 4. HERO / HOME STYLES --- */
+        .hero { 
+            text-align: center; 
+            padding: 5rem 1rem; 
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .hero h1 { font-size: 3rem; color: var(--nav-bg); margin-bottom: 1rem; }
+        .hero .subtitle { font-size: 1.25rem; color: var(--primary); font-weight: 500; }
+        .hero .bio { max-width: 600px; margin: 1.5rem auto; line-height: 1.8; }
+        
+        .contact-bar {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        /* --- 5. TIMELINE STYLES (Shared) --- */
+        .timeline-section {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+        
+        /* The Vertical Line */
+        .timeline-section::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #cbd5e1;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        /* The Dots */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 17px; /* Aligns dot on line */
+            background-color: white;
+            border: 4px solid var(--primary); /* Blue for career */
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Personal Timeline Dot Color Override */
+        #personal .timeline-item::after {
+            border-color: var(--secondary); /* Pink for personal */
+        }
+
+        .timeline-content {
+            padding: 25px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #475569;
+        }
+
+        /* --- 6. PHOTO GALLERY GRID --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover { transform: translateY(-5px); }
+
+        .placeholder-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .gallery-caption { padding: 1rem; font-size: 0.9rem; }
+
+        /* --- 7. SKILLS TAGS --- */
+        .skill-tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            border: 1px solid #bfdbfe;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" style="font-weight: 700; font-size: 1.2rem;">CK</div>
+        <div class="nav-links">
+            <button onclick="switchTab('home')" class="active-link" id="btn-home">Home</button>
+            <button onclick="switchTab('career')" id="btn-career">Career</button>
+            <button onclick="switchTab('personal')" id="btn-personal">Personal Life</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="home" class="page-section active">
+            <div class="hero">
+                <h1>Connor Klebrowski</h1>
+                <p class="subtitle">Data Science Professional</p>
+                
+                <div class="bio">
+                    <p>
+                      I love bridging intuition and statistical learning to decode complex systems and better understand the world.
+                    </p>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h3>Core Technical Skills</h3>
+                    <div>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Time Series Modeling</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Machine Learning</span>
+                    </div>
+                </div>
+
+                <div class="contact-bar">
+                    <p>Baltimore, MD | ckleb16@gmail.com | (410)-776-8414</p>
+                    <a href="#" style="text-decoration: none; color: var(--primary); font-weight: bold;">Download Resume &darr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="career" class="page-section">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Professional Journey</h2>
+            
+            <div class="timeline-section">
+                 <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">2025</span>
+                        <h3>B.S. Mathematics</h3>
+                        <h4 style="color: #64748b; font-weight: normal;">Louisiana State University</h4>
+                        <p>Favorite Coursework: Probability & Statistics, Intermediate Mechanics, Economic Principles</p>
+                    </div>    
+                </div>   
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">Fall 2025 </span>
+                        <h3>Researcher</h3>
+                        <h4 style="color: #64748b; font-weight: normal;">LSU Mathematics Department</h4>
+                        <p>Developed a robust risk forecasting framework by integrating time series volatility models with Pearson Type VII innovations estimated via L-moments.</p>
+
+                        <p>
+                         <a href="Finance_paper.pdf" download="Finance_paper.pdf"
+                            style="color: var(--primary); font-weight: 600; text-decoration: none;">
+                            Download paper (PDF) ↓
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">Summer 2025</span>
+                        <h3>Data Analyst Intern</h3>
+                        <h4 style="color: #64748b; font-weight: normal;">US Home and Auto (Baltimore, MD)</h4>
+                        <p>Developed end-to-end logistic regression models to identify churn drivers and linear regression models for trend analysis, optimizing workflow efficiency. </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">Spring 2025 </span>
+                        <h3>Researcher</h3>
+                        <h4 style="color: #64748b; font-weight: normal;">LSU Physics Department</h4>
+                        <p>Built a probabilistic risk model for early stage Alzheimer's detection with SVM.</p>
+
+                        <p>
+                         <a href="alzheimers_paper.pdf" download="alzheimers_paper.pdf"
+                            style="color: var(--primary); font-weight: 600; text-decoration: none;">
+                            Download paper (PDF) ↓
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">2024</span>
+                        <h3>Mathematics & Physics Tutor</h3>
+                        <h4 style="color: #64748b; font-weight: normal;">Freelance</h4>
+                        <p>Tutored students in Calculus 1-3 and Introductary Physics</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">2021</span>
+                        <h3>Golf Cart Attendent</h3>
+                        <h4 style="color: #64748b; font-weight: normal;">Hunt Valley</h4>
+                        <p>Handled golf related needs for members at a private golf club.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">2019</span>
+                        <h3>Cashier</h3>
+                        <h4 style="color: #64748b; font-weight: normal;">Firehouse Subs</h4>
+                        <p>Made sandwiches. </p>
+                    </div>
+                </div>
+        <div id="personal" class="page-section">
+            <h2 style="text-align: center;">Life & Interests</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem auto;">
+                Beyond the math, here is a look at my personal timeline and the things I'm passionate about.
+            </p>
+
+            <h3 style="margin-left: 20px; color: var(--secondary);">Life Milestones</h3>
+            <div class="timeline-section" id="life-timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">2024</span>
+                        <h3>Traveled to [Location]</h3>
+                        <p>Spent two weeks hiking and exploring. This trip sparked my interest in landscape photography.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date-badge">2023</span>
+                        <h3>Baseball</h3>
+                        <p>Served as Treasurer, managing a $30,000 budget while competing regionally.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 4rem 0;">
+
+            <h3 style="margin-left: 20px; color: var(--secondary);">Photography & Hobbies</h3>
+            <div class="gallery-grid">
+                
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300" class="placeholder-img" alt="Hobby 1">
+                    <div class="gallery-caption">
+                        <strong>Street Photography</strong><br>
+                        Capturing urban geometry in Baton Rouge.
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300" class="placeholder-img" alt="Hobby 2">
+                    <div class="gallery-caption">
+                        <strong>Hiking Trips</strong><br>
+                        Visiting National Parks on weekends.
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300" class="placeholder-img" alt="Hobby 3">
+                    <div class="gallery-caption">
+                        <strong>Baseball</strong><br>
+                        Club Baseball activities and team events.
+                    </div>
+                </div>
+
+                 <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300" class="placeholder-img" alt="Hobby 4">
+                    <div class="gallery-caption">
+                        <strong>Reading</strong><br>
+                        Latest reads on economic principles and history.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(s => s.classList.remove('active'));
+
+            // 2. Deactivate all buttons
+            const buttons = document.querySelectorAll('.nav-links button');
+            buttons.forEach(b => b.classList.remove('active-link'));
+
+            // 3. Activate selected section & button
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active-link');
+            
+            // 4. Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
